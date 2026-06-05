@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Solar Quote — DMP Energy</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sun: #F5A623;
+  --sun-light: #FFC85A;
+  --sun-dim: rgba(245,166,35,0.12);
+  --bg: #F7F4EF;
+  --card: #FFFFFF;
+  --dark: #1A1610;
+  --dark2: #2C2518;
+  --text: #2C2518;
+  --muted: #8A7D6B;
+  --border: #E8E0D4;
+  --green: #27855A;
+  --green-dim: rgba(39,133,90,0.1);
+  --red: #C0392B;
+  --step-active: var(--sun);
+  --radius: 16px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* Warm texture overlay */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c4a96b' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+}
+
+.wrapper {
+  position:relative;
+  z-index:1;
+  max-width:760px;
+  margin:0 auto;
+  padding:40px 20px 80px;
+}
+
+/* ── HEADER ── */
+.header {
+  text-align:center;
+  margin-bottom:40px;
+  animation: fadeUp .5s ease both;
+}
+
+.brand {
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  margin-bottom:24px;
+}
+
+.brand-sun {
+  width:32px; height:32px;
+  background:var(--sun);
+  border-radius:50%;
+  box-shadow: 0 0 0 6px rgba(245,166,35,.15), 0 0 0 12px rgba(245,166,35,.06);
+}
+
+.brand span {
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:.95rem;
+  letter-spacing:.12em;
+  color:var(--dark);
+}
+
+.header h1 {
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:clamp(1.8rem,4.5vw,2.8rem);
+  line-height:1.1;
+  color:var(--dark);
+  margin-bottom:10px;
+}
+
+.header h1 span {
+  color:var(--sun);
+  position:relative;
+}
+
+.header p {
+  color:var(--muted);
+  font-size:1rem;
+  max-width:440px;
+  margin:0 auto;
+  line-height:1.65;
+}
+
+/* ── PROGRESS ── */
+.progress-bar {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  margin-bottom:36px;
+  animation: fadeUp .5s .1s ease both;
+}
+
+.step-node {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  position:relative;
+}
+
+.step-circle {
+  width:38px; height:38px;
+  border-radius:50%;
+  background:var(--card);
+  border:2px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Syne',sans-serif;
+  font-weight:700;
+  font-size:.85rem;
+  color:var(--muted);
+  transition: all .3s ease;
+  position:relative;
+  z-index:1;
+}
+
+.step-circle.active {
+  background:var(--sun);
+  border-color:var(--sun);
+  color:#fff;
+  box-shadow: 0 4px 16px rgba(245,166,35,.4);
+}
+
+.step-circle.done {
+  background:var(--green);
+  border-color:var(--green);
+  color:#fff;
+}
+
+.step-label {
+  font-size:.68rem;
+  font-weight:600;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--muted);
+  white-space:nowrap;
+  transition:color .3s;
+}
+
+.step-label.active { color:var(--sun); }
+.step-label.done { color:var(--green); }
+
+.step-connector {
+  width:60px; height:2px;
+  background:var(--border);
+  margin:0 4px;
+  margin-bottom:20px;
+  transition:background .3s;
+  flex-shrink:0;
+}
+
+.step-connector.done { background:var(--green); }
+
+@media(max-width:500px) {
+  .step-connector { width:28px; }
+  .step-label { font-size:.6rem; }
+}
+
+/* ── CARD ── */
+.card {
+  background:var(--card);
+  border-radius:24px;
+  padding:40px;
+  box-shadow: 0 4px 6px rgba(0,0,0,.04), 0 20px 60px rgba(0,0,0,.08);
+  animation: fadeUp .5s .15s ease both;
+  min-height:420px;
+  position:relative;
+  overflow:hidden;
+}
+
+.card::after {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height:4px;
+  background:linear-gradient(90deg, var(--sun), var(--sun-light));
+  border-radius:24px 24px 0 0;
+}
+
+@media(max-width:540px){ .card { padding:24px; } }
+
+.step-panel { display:none; }
+.step-panel.active { display:block; animation: slideIn .35s ease both; }
+
+@keyframes slideIn {
+  from { opacity:0; transform:translateX(18px); }
+  to { opacity:1; transform:translateX(0); }
+}
+
+.step-header {
+  margin-bottom:28px;
+}
+
+.step-number {
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--sun);
+  margin-bottom:6px;
+}
+
+.step-header h2 {
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:1.55rem;
+  color:var(--dark);
+  line-height:1.2;
+}
+
+.step-header p {
+  color:var(--muted);
+  font-size:.92rem;
+  margin-top:6px;
+  line-height:1.6;
+}
+
+/* ── OPTION CARDS ── */
+.option-grid {
+  display:grid;
+  gap:12px;
+}
+
+.option-grid.cols-2 { grid-template-columns:1fr 1fr; }
+.option-grid.cols-3 { grid-template-columns:1fr 1fr 1fr; }
+
+@media(max-width:500px){
+  .option-grid.cols-2, .option-grid.cols-3 { grid-template-columns:1fr 1fr; }
+}
+
+.opt-card {
+  background:var(--bg);
+  border:2px solid var(--border);
+  border-radius:14px;
+  padding:18px 14px;
+  cursor:pointer;
+  transition:all .2s;
+  text-align:center;
+  user-select:none;
+}
+
+.opt-card:hover {
+  border-color:var(--sun);
+  background:var(--sun-dim);
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(245,166,35,.15);
+}
+
+.opt-card.selected {
+  border-color:var(--sun);
+  background:var(--sun-dim);
+  box-shadow:0 0 0 4px rgba(245,166,35,.12);
+}
+
+.opt-icon {
+  font-size:1.8rem;
+  margin-bottom:8px;
+  display:block;
+}
+
+.opt-label {
+  font-family:'Syne',sans-serif;
+  font-weight:700;
+  font-size:.88rem;
+  color:var(--dark);
+  display:block;
+  margin-bottom:3px;
+}
+
+.opt-sub {
+  font-size:.75rem;
+  color:var(--muted);
+  line-height:1.4;
+}
+
+/* ── ROOF DIRECTION VISUAL ── */
+.compass-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.roof-opt {
+  background:var(--bg);
+  border:2px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  cursor:pointer;
+  transition:all .2s;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  user-select:none;
+}
+
+.roof-opt:hover, .roof-opt.selected {
+  border-color:var(--sun);
+  background:var(--sun-dim);
+}
+
+.roof-arrow {
+  font-size:1.5rem;
+  flex-shrink:0;
+}
+
+.roof-info .roof-name {
+  font-family:'Syne',sans-serif;
+  font-weight:700;
+  font-size:.88rem;
+  color:var(--dark);
+}
+
+.roof-info .roof-eff {
+  font-size:.75rem;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+.roof-badge {
+  margin-left:auto;
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  padding:3px 8px;
+  border-radius:20px;
+  flex-shrink:0;
+}
+
+.badge-best { background:rgba(39,133,90,.12); color:var(--green); }
+.badge-good { background:var(--sun-dim); color:var(--sun); }
+.badge-ok { background:rgba(0,0,0,.06); color:var(--muted); }
+
+/* ── INPUTS ── */
+.field-group {
+  display:grid;
+  gap:16px;
+}
+
+.field-group.cols-2 { grid-template-columns:1fr 1fr; }
+@media(max-width:500px){ .field-group.cols-2 { grid-template-columns:1fr; } }
+
+.field {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+
+.field label {
+  font-size:.82rem;
+  font-weight:700;
+  letter-spacing:.03em;
+  color:var(--dark2);
+}
+
+.field label .required { color:var(--sun); }
+
+.input-wrap { position:relative; }
+
+.input-wrap .prefix, .input-wrap .suffix {
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  font-weight:700;
+  color:var(--sun);
+  font-size:1rem;
+  pointer-events:none;
+}
+
+.input-wrap .prefix { left:14px; }
+.input-wrap .suffix { right:14px; }
+
+.field input, .field select, .field textarea {
+  width:100%;
+  background:var(--bg);
+  border:2px solid var(--border);
+  border-radius:10px;
+  padding:13px 14px;
+  color:var(--text);
+  font-family:'Nunito',sans-serif;
+  font-size:.97rem;
+  font-weight:500;
+  outline:none;
+  transition:border-color .2s, box-shadow .2s;
+  appearance:none;
+}
+
+.field input.has-prefix { padding-left:32px; }
+.field input.has-suffix { padding-right:38px; }
+
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color:var(--sun);
+  box-shadow:0 0 0 4px rgba(245,166,35,.12);
+  background:#fff;
+}
+
+.field input.error { border-color:var(--red); }
+
+.field .hint {
+  font-size:.75rem;
+  color:var(--muted);
+  line-height:1.5;
+}
+
+/* ── CHECKBOX TOGGLE ── */
+.toggle-row {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:var(--bg);
+  border:2px solid var(--border);
+  border-radius:12px;
+  padding:14px 16px;
+  cursor:pointer;
+  transition:all .2s;
+}
+
+.toggle-row:hover { border-color:var(--sun); }
+.toggle-row.checked { border-color:var(--sun); background:var(--sun-dim); }
+
+.toggle-box {
+  width:22px; height:22px;
+  border:2px solid var(--border);
+  border-radius:6px;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:.8rem;
+  flex-shrink:0;
+  transition:all .2s;
+}
+
+.toggle-row.checked .toggle-box {
+  background:var(--sun);
+  border-color:var(--sun);
+  color:#fff;
+}
+
+.toggle-text .t-label {
+  font-weight:700;
+  font-size:.9rem;
+  color:var(--dark);
+}
+
+.toggle-text .t-sub {
+  font-size:.78rem;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+/* ── NAVIGATION ── */
+.nav-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:32px;
+  padding-top:24px;
+  border-top:1px solid var(--border);
+}
+
+.btn-back {
+  background:transparent;
+  border:2px solid var(--border);
+  color:var(--muted);
+  font-family:'Syne',sans-serif;
+  font-weight:700;
+  font-size:.9rem;
+  padding:12px 24px;
+  border-radius:50px;
+  cursor:pointer;
+  transition:all .2s;
+}
+
+.btn-back:hover { border-color:var(--dark); color:var(--dark); }
+
+.btn-next {
+  background:var(--sun);
+  border:none;
+  color:#fff;
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:.95rem;
+  padding:14px 32px;
+  border-radius:50px;
+  cursor:pointer;
+  transition:all .2s;
+  box-shadow:0 6px 20px rgba(245,166,35,.35);
+  display:flex;
+  align-items:center;
+  gap:8px;
+  letter-spacing:.01em;
+}
+
+.btn-next:hover {
+  background:var(--sun-light);
+  transform:translateY(-2px);
+  box-shadow:0 10px 28px rgba(245,166,35,.45);
+}
+
+.btn-next:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.step-count {
+  font-size:.8rem;
+  color:var(--muted);
+  font-weight:600;
+}
+
+/* ── RESULT SCREEN ── */
+#result-panel {
+  display:none;
+  animation: fadeUp .5s ease both;
+}
+
+#result-panel.active { display:block; }
+
+.result-header {
+  text-align:center;
+  padding:8px 0 32px;
+}
+
+.result-badge {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--green-dim);
+  border:1px solid rgba(39,133,90,.25);
+  border-radius:50px;
+  padding:6px 16px;
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--green);
+  margin-bottom:16px;
+}
+
+.result-header h2 {
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:clamp(1.5rem,4vw,2.2rem);
+  color:var(--dark);
+  margin-bottom:8px;
+}
+
+.result-header p { color:var(--muted); font-size:.95rem; }
+
+.results-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-bottom:20px;
+}
+
+@media(max-width:520px){ .results-grid { grid-template-columns:1fr 1fr; } }
+
+.result-card {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px 14px;
+  text-align:center;
+  transition:transform .2s;
+}
+
+.result-card:hover { transform:translateY(-2px); }
+
+.result-card.primary {
+  background:var(--dark);
+  border-color:var(--dark);
+  color:#fff;
+}
+
+.result-card .rc-icon { font-size:1.3rem; margin-bottom:6px; }
+.result-card .rc-val {
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:1.6rem;
+  color:var(--sun);
+  line-height:1;
+  margin-bottom:4px;
+}
+
+.result-card.primary .rc-val { color:var(--sun-light); }
+
+.result-card .rc-label {
+  font-size:.75rem;
+  font-weight:600;
+  color:var(--muted);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+
+.result-card.primary .rc-label { color:rgba(255,255,255,.5); }
+
+/* Cost breakdown */
+.breakdown-box {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px 22px;
+  margin-bottom:20px;
+}
+
+.breakdown-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:9px 0;
+  font-size:.92rem;
+}
+
+.breakdown-row:not(:last-child) { border-bottom:1px solid var(--border); }
+.breakdown-row .br-label { color:var(--muted); }
+.breakdown-row .br-val { font-weight:700; color:var(--dark); }
+.breakdown-row .br-val.deduct { color:var(--sun); }
+.breakdown-row.total .br-label { color:var(--dark); font-weight:700; }
+.breakdown-row.total .br-val { color:var(--green); font-family:'Syne',sans-serif; font-size:1.15rem; }
+
+/* Grant alert */
+.grant-alert {
+  background:linear-gradient(135deg,rgba(245,166,35,.08),rgba(245,166,35,.04));
+  border:1px solid rgba(245,166,35,.3);
+  border-radius:12px;
+  padding:16px 18px;
+  margin-bottom:20px;
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+}
+
+.grant-alert .ga-icon { font-size:1.2rem; flex-shrink:0; }
+.grant-alert p { font-size:.88rem; color:var(--dark2); line-height:1.6; }
+.grant-alert strong { color:var(--sun); }
+
+/* Next steps */
+.next-steps {
+  background:var(--dark);
+  border-radius:16px;
+  padding:28px;
+  color:#fff;
+  margin-bottom:20px;
+}
+
+.next-steps h3 {
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:1.1rem;
+  margin-bottom:18px;
+  color:var(--sun-light);
+}
+
+.ns-item {
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.ns-item:last-child { border-bottom:none; }
+
+.ns-num {
+  width:26px; height:26px;
+  background:var(--sun);
+  border-radius:50%;
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:.78rem;
+  color:var(--dark);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+
+.ns-text .ns-title { font-weight:700; font-size:.92rem; color:#fff; }
+.ns-text .ns-desc { font-size:.8rem; color:rgba(255,255,255,.5); margin-top:2px; }
+
+/* CTA buttons */
+.cta-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.cta-call {
+  flex:1;
+  background:var(--sun);
+  color:var(--dark);
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:.97rem;
+  padding:16px 24px;
+  border-radius:50px;
+  border:none;
+  cursor:pointer;
+  text-align:center;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  box-shadow:0 6px 24px rgba(245,166,35,.35);
+  transition:all .2s;
+  min-width:200px;
+}
+
+.cta-call:hover {
+  background:var(--sun-light);
+  transform:translateY(-2px);
+  box-shadow:0 10px 32px rgba(245,166,35,.5);
+}
+
+.cta-email {
+  flex:1;
+  background:transparent;
+  color:var(--dark);
+  font-family:'Nunito',sans-serif;
+  font-weight:600;
+  font-size:.95rem;
+  padding:16px 24px;
+  border-radius:50px;
+  border:2px solid var(--border);
+  cursor:pointer;
+  text-align:center;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  transition:all .2s;
+  min-width:160px;
+}
+
+.cta-email:hover { border-color:var(--sun); color:var(--sun); }
+
+/* Disclaimer */
+.disclaimer {
+  text-align:center;
+  font-size:.73rem;
+  color:var(--muted);
+  margin-top:20px;
+  line-height:1.7;
+  opacity:.8;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(16px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* Validation shake */
+@keyframes shake {
+  0%,100% { transform:translateX(0); }
+  25% { transform:translateX(-6px); }
+  75% { transform:translateX(6px); }
+}
+
+.shake { animation:shake .3s ease; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="brand">
+      <div class="brand-sun"></div>
+      <span>DMP ENERGY</span>
+    </div>
+    <h1>Get Your Free<br><span>Solar Quote</span></h1>
+    <p>Answer 5 quick questions and get an instant estimate — including your SEAI grant and net cost.</p>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-bar" id="progressBar">
+    <div class="step-node">
+      <div class="step-circle active" id="sc1">1</div>
+      <div class="step-label active" id="sl1">Your Home</div>
+    </div>
+    <div class="step-connector" id="con1"></div>
+    <div class="step-node">
+      <div class="step-circle" id="sc2">2</div>
+      <div class="step-label" id="sl2">Your Roof</div>
+    </div>
+    <div class="step-connector" id="con2"></div>
+    <div class="step-node">
+      <div class="step-circle" id="sc3">3</div>
+      <div class="step-label" id="sl3">Your Bills</div>
+    </div>
+    <div class="step-connector" id="con3"></div>
+    <div class="step-node">
+      <div class="step-circle" id="sc4">4</div>
+      <div class="step-label" id="sl4">Add-ons</div>
+    </div>
+    <div class="step-connector" id="con4"></div>
+    <div class="step-node">
+      <div class="step-circle" id="sc5">5</div>
+      <div class="step-label" id="sl5">Contact</div>
+    </div>
+  </div>
+
+  <!-- MAIN CARD -->
+  <div class="card" id="mainCard">
+
+    <!-- STEP 1: Home Type -->
+    <div class="step-panel active" id="step1">
+      <div class="step-header">
+        <div class="step-number">Step 1 of 5</div>
+        <h2>What type of home do you have?</h2>
+        <p>This helps us estimate the right system size for your property.</p>
+      </div>
+      <div class="option-grid cols-2" id="homeTypeGrid">
+        <div class="opt-card" data-val="semi" onclick="selectOpt(this,'homeType')">
+          <span class="opt-icon">🏠</span>
+          <span class="opt-label">Semi-Detached</span>
+          <span class="opt-sub">Terraced or semi-detached house</span>
+        </div>
+        <div class="opt-card" data-val="detached" onclick="selectOpt(this,'homeType')">
+          <span class="opt-icon">🏡</span>
+          <span class="opt-label">Detached House</span>
+          <span class="opt-sub">Stand-alone house with more roof space</span>
+        </div>
+        <div class="opt-card" data-val="bungalow" onclick="selectOpt(this,'homeType')">
+          <span class="opt-icon">🏘️</span>
+          <span class="opt-label">Bungalow</span>
+          <span class="opt-sub">Single-storey, often larger roof area</span>
+        </div>
+        <div class="opt-card" data-val="apartment" onclick="selectOpt(this,'homeType')">
+          <span class="opt-icon">🏢</span>
+          <span class="opt-label">Apartment / Other</span>
+          <span class="opt-sub">We can advise on suitability</span>
+        </div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <div class="field">
+          <label>Year your home was built</label>
+          <select id="yearBuilt">
+            <option value="">Select year range...</option>
+            <option value="pre1980">Before 1980</option>
+            <option value="1980s">1980–1999</option>
+            <option value="2000s">2000–2010</option>
+            <option value="2011-2020">2011–2020</option>
+            <option value="post2020">After 2020 ⚠️</option>
+          </select>
+          <p class="hint">⚠️ SEAI grants require the home to have been built and occupied before 2021.</p>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <span class="step-count">Step 1 of 5</span>
+        <button class="btn-next" onclick="goNext(1)">Next — Roof Details →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Roof -->
+    <div class="step-panel" id="step2">
+      <div class="step-header">
+        <div class="step-number">Step 2 of 5</div>
+        <h2>Tell us about your roof</h2>
+        <p>Roof direction and condition are the two biggest factors in how much energy you'll generate.</p>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <label style="font-size:.82rem;font-weight:700;color:var(--dark2);display:block;margin-bottom:10px;">Which direction does your main roof face? <span style="color:var(--sun)">*</span></label>
+        <div class="compass-grid" id="roofDirGrid">
+          <div class="roof-opt" data-val="south" onclick="selectRoof(this,'roofDir')">
+            <span class="roof-arrow">⬆️</span>
+            <div class="roof-info">
+              <div class="roof-name">South-Facing</div>
+              <div class="roof-eff">Maximum generation</div>
+            </div>
+            <span class="roof-badge badge-best">Best</span>
+          </div>
+          <div class="roof-opt" data-val="southeast" onclick="selectRoof(this,'roofDir')">
+            <span class="roof-arrow">↗️</span>
+            <div class="roof-info">
+              <div class="roof-name">South-East / SW</div>
+              <div class="roof-eff">~90% of south output</div>
+            </div>
+            <span class="roof-badge badge-good">Great</span>
+          </div>
+          <div class="roof-opt" data-val="east" onclick="selectRoof(this,'roofDir')">
+            <span class="roof-arrow">➡️</span>
+            <div class="roof-info">
+              <div class="roof-name">East or West</div>
+              <div class="roof-eff">~75% of south output</div>
+            </div>
+            <span class="roof-badge badge-ok">Good</span>
+          </div>
+          <div class="roof-opt" data-val="north" onclick="selectRoof(this,'roofDir')">
+            <span class="roof-arrow">⬇️</span>
+            <div class="roof-info">
+              <div class="roof-name">North-Facing</div>
+              <div class="roof-eff">~60% — still viable</div>
+            </div>
+            <span class="roof-badge badge-ok">OK</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-group cols-2" style="margin-bottom:16px;">
+        <div class="field">
+          <label>Roof Material</label>
+          <select id="roofMaterial">
+            <option value="">Select...</option>
+            <option value="tile">Concrete / Clay Tiles</option>
+            <option value="slate">Natural Slate</option>
+            <option value="flat">Flat Roof (EPDM / Felt)</option>
+            <option value="metal">Metal / Standing Seam</option>
+            <option value="other">Other / Unsure</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Roof Condition</label>
+          <select id="roofCondition">
+            <option value="">Select...</option>
+            <option value="excellent">Excellent — recently replaced</option>
+            <option value="good">Good — no issues</option>
+            <option value="fair">Fair — some age but sound</option>
+            <option value="poor">Poor — may need attention</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:10px;">
+        <div class="toggle-row" id="tog-shading" onclick="toggleCheck(this)">
+          <div class="toggle-box">✓</div>
+          <div class="toggle-text">
+            <div class="t-label">My roof has shading issues</div>
+            <div class="t-sub">Trees, chimneys or nearby buildings cast shadow on the roof</div>
+          </div>
+        </div>
+        <div class="toggle-row" id="tog-scaffold" onclick="toggleCheck(this)">
+          <div class="toggle-box">✓</div>
+          <div class="toggle-text">
+            <div class="t-label">Two-storey or requires scaffold access</div>
+            <div class="t-sub">Higher roofs may add a small cost to installation</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack(2)">← Back</button>
+        <button class="btn-next" onclick="goNext(2)">Next — Energy Usage →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Bills & Usage -->
+    <div class="step-panel" id="step3">
+      <div class="step-header">
+        <div class="step-number">Step 3 of 5</div>
+        <h2>Your current energy usage</h2>
+        <p>This is the single most important factor in calculating your savings. Check a recent bill.</p>
+      </div>
+
+      <div class="field-group" style="margin-bottom:20px;">
+        <div class="field">
+          <label>Average monthly electricity bill <span class="required">*</span></label>
+          <div class="input-wrap">
+            <span class="prefix">€</span>
+            <input type="number" id="monthlyBill" class="has-prefix" placeholder="e.g. 180" min="50" max="1000">
+          </div>
+          <p class="hint">Find this on your most recent ESB / supplier bill. If unsure, enter your best estimate.</p>
+        </div>
+
+        <div class="field-group cols-2">
+          <div class="field">
+            <label>Number of people in home</label>
+            <select id="occupants">
+              <option value="1">1 person</option>
+              <option value="2">2 people</option>
+              <option value="3" selected>3 people</option>
+              <option value="4">4 people</option>
+              <option value="5">5+ people</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Home during the day?</label>
+            <select id="homeDay">
+              <option value="rarely">Rarely — everyone out</option>
+              <option value="sometimes">Sometimes — mixed</option>
+              <option value="often" selected>Often — someone home</option>
+              <option value="always">Always — WFH / retired</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Your electricity tariff (if known)</label>
+          <select id="tariff">
+            <option value="standard">Standard / Don't know (~€0.40–0.45/kWh)</option>
+            <option value="nightsaver">Night Saver / Smart meter</option>
+            <option value="ev">EV / High usage tariff</option>
+            <option value="high">High usage — older rate</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:10px;">
+        <div class="toggle-row" id="tog-ev" onclick="toggleCheck(this)">
+          <div class="toggle-box">✓</div>
+          <div class="toggle-text">
+            <div class="t-label">I have (or plan to get) an Electric Vehicle</div>
+            <div class="t-sub">Solar + EV is one of the most powerful combinations for savings</div>
+          </div>
+        </div>
+        <div class="toggle-row" id="tog-heatpump" onclick="toggleCheck(this)">
+          <div class="toggle-box">✓</div>
+          <div class="toggle-text">
+            <div class="t-label">I have a heat pump</div>
+            <div class="t-sub">Heat pumps run on electricity — solar can offset significant running costs</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack(3)">← Back</button>
+        <button class="btn-next" onclick="goNext(3)">Next — Add-ons →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Add-ons -->
+    <div class="step-panel" id="step4">
+      <div class="step-header">
+        <div class="step-number">Step 4 of 5</div>
+        <h2>Would you like to include any of these?</h2>
+        <p>These are optional extras. Select any that interest you — they'll be included in your estimate.</p>
+      </div>
+
+      <div style="display:grid;gap:12px;margin-bottom:8px;">
+        <div class="toggle-row" id="tog-battery" onclick="toggleCheck(this)">
+          <div class="toggle-box">✓</div>
+          <div class="toggle-text">
+            <div class="t-label">🔋 Battery Storage — adds €2,500–€4,500</div>
+            <div class="t-sub">Store solar energy generated during the day for use in the evening. Greatly increases self-consumption.</div>
+          </div>
+        </div>
+        <div class="toggle-row" id="tog-evcharger" onclick="toggleCheck(this)">
+          <div class="toggle-box">✓</div>
+          <div class="toggle-text">
+            <div class="t-label">🚗 EV Charger — adds €900–€1,200</div>
+            <div class="t-sub">Charge your electric vehicle directly from your solar panels. SEAI EV grant also available.</div>
+          </div>
+        </div>
+        <div class="toggle-row" id="tog-diverter" onclick="toggleCheck(this)">
+          <div class="toggle-box">✓</div>
+          <div class="toggle-text">
+            <div class="t-label">♨️ Solar Diverter (Immersion) — adds €350–€500</div>
+            <div class="t-sub">Diverts excess solar power to heat your water — reduces gas / oil usage significantly.</div>
+          </div>
+        </div>
+        <div class="toggle-row" id="tog-monitoring" onclick="toggleCheck(this)">
+          <div class="toggle-box">✓</div>
+          <div class="toggle-text">
+            <div class="t-label">📱 Smart Monitoring App — included as standard</div>
+            <div class="t-sub">Track your live generation, consumption and export on your phone. Free with all DMP installs.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack(4)">← Back</button>
+        <button class="btn-next" onclick="goNext(4)">Next — Your Details →</button>
+      </div>
+    </div>
+
+    <!-- STEP 5: Contact -->
+    <div class="step-panel" id="step5">
+      <div class="step-header">
+        <div class="step-number">Step 5 of 5 — Almost there!</div>
+        <h2>Where should we send your estimate?</h2>
+        <p>Your personalised quote will be ready in seconds. We'll also have a team member follow up to confirm the details.</p>
+      </div>
+
+      <div class="field-group" style="margin-bottom:20px;">
+        <div class="field-group cols-2">
+          <div class="field">
+            <label>First Name <span class="required">*</span></label>
+            <input type="text" id="firstName" placeholder="e.g. Sinead">
+          </div>
+          <div class="field">
+            <label>Last Name <span class="required">*</span></label>
+            <input type="text" id="lastName" placeholder="e.g. Murphy">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Phone Number <span class="required">*</span></label>
+          <div class="input-wrap">
+            <input type="tel" id="phone" placeholder="e.g. 086 123 4567">
+          </div>
+          <p class="hint">We'll call you to confirm your quote — usually within 24 hours.</p>
+        </div>
+
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="e.g. sinead@email.com">
+          <p class="hint">Optional — we'll email your full quote summary.</p>
+        </div>
+
+        <div class="field-group cols-2">
+          <div class="field">
+            <label>County <span class="required">*</span></label>
+            <select id="county">
+              <option value="">Select county...</option>
+              <option>Dublin</option><option>Meath</option><option>Kildare</option>
+              <option>Wicklow</option><option>Louth</option><option>Westmeath</option>
+              <option>Offaly</option><option>Laois</option><option>Wexford</option>
+              <option>Carlow</option><option>Kilkenny</option><option>Cork</option>
+              <option>Galway</option><option>Limerick</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Best time to call</label>
+            <select id="callTime">
+              <option value="morning">Morning (8am–12pm)</option>
+              <option value="afternoon" selected>Afternoon (12pm–5pm)</option>
+              <option value="evening">Evening (5pm–8pm)</option>
+              <option value="anytime">Anytime</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Anything else we should know? (optional)</label>
+          <textarea id="notes" rows="3" placeholder="e.g. Listed building, recent roof work done, specific questions..." style="resize:vertical;"></textarea>
+        </div>
+      </div>
+
+      <div class="toggle-row checked" id="tog-consent" onclick="toggleCheck(this)" style="margin-bottom:4px;">
+        <div class="toggle-box" style="background:var(--sun);border-color:var(--sun);color:#fff;">✓</div>
+        <div class="toggle-text">
+          <div class="t-label">I agree to be contacted by DMP Energy</div>
+          <div class="t-sub">Your details won't be shared with third parties. You can opt out at any time.</div>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn-back" onclick="goBack(5)">← Back</button>
+        <button class="btn-next" id="submitBtn" onclick="submitForm()">
+          ⚡ Get My Free Estimate
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /card -->
+
+  <!-- RESULTS PANEL -->
+  <div id="result-panel">
+    <div class="card" style="margin-top:0;">
+      <div class="result-header">
+        <div class="result-badge">✓ Your Estimate Is Ready</div>
+        <h2>Here's Your Solar Picture, <span id="resultName">there</span></h2>
+        <p>Based on your answers, here's what solar could look like for your home.</p>
+      </div>
+
+      <div class="results-grid">
+        <div class="result-card primary">
+          <div class="rc-icon">💡</div>
+          <div class="rc-val" id="res-annual">€0</div>
+          <div class="rc-label">Annual Saving</div>
+        </div>
+        <div class="result-card">
+          <div class="rc-icon">📅</div>
+          <div class="rc-val" id="res-monthly">€0</div>
+          <div class="rc-label">Monthly Saving</div>
+        </div>
+        <div class="result-card">
+          <div class="rc-icon">⏳</div>
+          <div class="rc-val" id="res-payback">0 yrs</div>
+          <div class="rc-label">Payback Period</div>
+        </div>
+        <div class="result-card">
+          <div class="rc-icon">📐</div>
+          <div class="rc-val" id="res-size">0 kWp</div>
+          <div class="rc-label">Recommended System</div>
+        </div>
+        <div class="result-card">
+          <div class="rc-icon">🌿</div>
+          <div class="rc-val" id="res-co2">0t</div>
+          <div class="rc-label">CO₂ Saved / yr</div>
+        </div>
+        <div class="result-card">
+          <div class="rc-icon">☀️</div>
+          <div class="rc-val" id="res-kwh">0</div>
+          <div class="rc-label">kWh Generated / yr</div>
+        </div>
+      </div>
+
+      <div class="breakdown-box">
+        <div class="breakdown-row">
+          <span class="br-label">Estimated System Cost</span>
+          <span class="br-val" id="res-syscost">€0</span>
+        </div>
+        <div class="breakdown-row" id="row-battery" style="display:none">
+          <span class="br-label">Battery Storage</span>
+          <span class="br-val" id="res-battery">+ €0</span>
+        </div>
+        <div class="breakdown-row" id="row-evcharger" style="display:none">
+          <span class="br-label">EV Charger</span>
+          <span class="br-val" id="res-evcharger">+ €0</span>
+        </div>
+        <div class="breakdown-row" id="row-diverter" style="display:none">
+          <span class="br-label">Solar Diverter</span>
+          <span class="br-val" id="res-diverter">+ €400</span>
+        </div>
+        <div class="breakdown-row">
+          <span class="br-label">SEAI Solar Grant (2026 — confirmed)</span>
+          <span class="br-val deduct" id="res-grant">− €1,800</span>
+        </div>
+        <div class="breakdown-row total">
+          <span class="br-label">Your Estimated Net Cost</span>
+          <span class="br-val" id="res-netcost">€0</span>
+        </div>
+      </div>
+
+      <div class="grant-alert">
+        <div class="ga-icon">⚠️</div>
+        <p>The SEAI grant is confirmed at <strong>€1,800 for 2026</strong> — the same as last year. There is <strong>no guarantee it holds beyond this year</strong>. Homeowners who install in 2026 lock in today's rate. We handle your full grant application at no extra charge.</p>
+      </div>
+
+      <div class="next-steps">
+        <h3>What Happens Next</h3>
+        <div class="ns-item">
+          <div class="ns-num">1</div>
+          <div class="ns-text">
+            <div class="ns-title">We'll call you within 24 hours</div>
+            <div class="ns-desc">A member of the DMP team will call to discuss your estimate and answer any questions.</div>
+          </div>
+        </div>
+        <div class="ns-item">
+          <div class="ns-num">2</div>
+          <div class="ns-text">
+            <div class="ns-title">Free home survey — at your convenience</div>
+            <div class="ns-desc">One of our engineers visits to assess your roof and confirm the right system for your home.</div>
+          </div>
+        </div>
+        <div class="ns-item">
+          <div class="ns-num">3</div>
+          <div class="ns-text">
+            <div class="ns-title">Formal quote & SEAI grant application</div>
+            <div class="ns-desc">We issue your full itemised quote and submit your SEAI grant application — all paperwork handled by us.</div>
+          </div>
+        </div>
+        <div class="ns-item">
+          <div class="ns-num">4</div>
+          <div class="ns-text">
+            <div class="ns-title">Installation — typically completed in one day</div>
+            <div class="ns-desc">Our certified team installs your system. You start saving from day one.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-row" style="margin-bottom:16px;">
+        <a href="tel:015758040" class="cta-call">☎ Call DMP Now — 01 575 8040</a>
+        <a href="mailto:info@dmpenergy.ie" class="cta-email">✉ Email Us</a>
+      </div>
+
+      <p class="disclaimer">This is an indicative estimate based on your answers. Actual system size, cost and savings will be confirmed during your free home survey. SEAI grant of €1,800 confirmed for 2026 — eligibility requires home built and occupied before 2021. All estimates use average Irish solar generation figures and current electricity rates.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// State
+const state = {
+  homeType: null, roofDir: null,
+  shading: false, scaffold: false, ev: false, heatpump: false,
+  battery: false, evcharger: false, diverter: false
+};
+
+let currentStep = 1;
+
+// Select option card
+function selectOpt(el, key) {
+  el.closest('.option-grid').querySelectorAll('.opt-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state[key] = el.dataset.val;
+}
+
+function selectRoof(el, key) {
+  el.closest('.compass-grid').querySelectorAll('.roof-opt').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state[key] = el.dataset.val;
+}
+
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  const key = el.id.replace('tog-','');
+  state[key] = el.classList.contains('checked');
+}
+
+// Navigation
+function goNext(from) {
+  if (from === 1) {
+    if (!state.homeType) { shake('homeTypeGrid'); return; }
+  }
+  if (from === 2) {
+    if (!state.roofDir) { shake('roofDirGrid'); return; }
+  }
+  if (from === 3) {
+    const bill = document.getElementById('monthlyBill').value;
+    if (!bill || bill < 30) { shake('monthlyBill'); return; }
+  }
+  if (from === 5) { submitForm(); return; }
+
+  setStep(from + 1);
+}
+
+function goBack(from) { setStep(from - 1); }
+
+function setStep(n) {
+  currentStep = n;
+  document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('step' + n).classList.add('active');
+  updateProgress(n);
+  window.scrollTo({top: 0, behavior:'smooth'});
+}
+
+function updateProgress(n) {
+  for (let i = 1; i <= 5; i++) {
+    const sc = document.getElementById('sc'+i);
+    const sl = document.getElementById('sl'+i);
+    sc.className = 'step-circle';
+    sl.className = 'step-label';
+    if (i < n) { sc.classList.add('done'); sc.innerHTML='✓'; sl.classList.add('done'); }
+    else if (i === n) { sc.classList.add('active'); sc.innerHTML=i; sl.classList.add('active'); }
+    else { sc.innerHTML=i; }
+    if (i < 5) {
+      const con = document.getElementById('con'+i);
+      con.className = 'step-connector' + (i < n ? ' done' : '');
+    }
+  }
+}
+
+function shake(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.remove('shake');
+  void el.offsetWidth;
+  el.classList.add('shake');
+  setTimeout(() => el.classList.remove('shake'), 400);
+}
+
+async function submitForm() {
+  const first = document.getElementById('firstName').value.trim();
+  const last = document.getElementById('lastName').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const county = document.getElementById('county').value;
+  const callTime = document.getElementById('callTime').value;
+  const notes = document.getElementById('notes').value.trim();
+
+  if (!first) { shake('firstName'); return; }
+  if (!phone) { shake('phone'); return; }
+  if (!county) { shake('county'); return; }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+
+  // Gather calculator state for context
+  const bill = parseFloat(document.getElementById('monthlyBill').value) || 180;
+  const addons = [];
+  if (state.battery) addons.push('Battery Storage');
+  if (state.evcharger) addons.push('EV Charger');
+  if (state.diverter) addons.push('Solar Diverter');
+
+  try {
+    await fetch('https://formspree.io/f/mlgkdzpk', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name: first + ' ' + last,
+        email: email || 'Not provided',
+        phone,
+        county,
+        best_time_to_call: callTime,
+        home_type: state.homeType || 'Not specified',
+        roof_direction: state.roofDir || 'Not specified',
+        monthly_bill: '€' + bill,
+        add_ons_interested: addons.length ? addons.join(', ') : 'None',
+        notes: notes || 'None',
+        has_heat_pump: state.heatpump ? 'Yes' : 'No',
+        has_ev: state.ev ? 'Yes' : 'No'
+      })
+    });
+  } catch(e) {
+    // Silent fail — still show results to user
+    console.warn('Formspree error:', e);
+  }
+
+  btn.disabled = false;
+  btn.textContent = '⚡ Get My Free Estimate';
+  computeAndShow(first);
+}
+
+function fmt(n) { return '€' + Math.round(n).toLocaleString('en-IE'); }
+
+function computeAndShow(name) {
+  const bill = parseFloat(document.getElementById('monthlyBill').value) || 180;
+  const homeDay = document.getElementById('homeDay').value;
+  const occupants = parseInt(document.getElementById('occupants').value) || 3;
+
+  // System size based on home type
+  const sizeLookup = { semi:5, detached:7, bungalow:8, apartment:3 };
+  let size = sizeLookup[state.homeType] || 6;
+
+  // Roof direction multiplier
+  const dirMult = { south:1.0, southeast:0.9, east:0.75, north:0.6 };
+  const dMult = dirMult[state.roofDir] || 0.85;
+
+  // Shading penalty
+  const shadePenalty = state.shading ? 0.88 : 1.0;
+
+  // Annual generation (Ireland avg 850 kWh/kWp south-facing)
+  const annualGen = size * 850 * dMult * shadePenalty;
+
+  // Self-consumption rate
+  const scLookup = { rarely:0.35, sometimes:0.45, often:0.55, always:0.65 };
+  let scRate = scLookup[homeDay] || 0.45;
+  if (state.battery) scRate = Math.min(scRate + 0.2, 0.85);
+  if (state.heatpump || state.ev) scRate = Math.min(scRate + 0.08, 0.85);
+
+  const selfConsumed = annualGen * scRate;
+  const exported = annualGen * (1 - scRate);
+  const importRate = 0.42;
+  const exportRate = 0.21;
+
+  const annualSaving = (selfConsumed * importRate) + (exported * exportRate);
+  const monthlySaving = annualSaving / 12;
+  const co2 = ((annualGen * 0.295) / 1000).toFixed(1);
+
+  // Costs
+  const sysCost = size * 950;
+  let extras = 0;
+  if (state.battery) extras += 3500;
+  if (state.evcharger) extras += 1050;
+  if (state.diverter) extras += 400;
+
+  const grant = 1800; // confirmed 2026
+  const netCost = sysCost + extras - grant;
+  const payback = (netCost / annualSaving).toFixed(1);
+
+  // Populate results
+  document.getElementById('resultName').textContent = name;
+  document.getElementById('res-annual').textContent = fmt(annualSaving);
+  document.getElementById('res-monthly').textContent = fmt(monthlySaving);
+  document.getElementById('res-payback').textContent = payback + ' yrs';
+  document.getElementById('res-size').textContent = size + ' kWp';
+  document.getElementById('res-co2').textContent = co2 + 't';
+  document.getElementById('res-kwh').textContent = Math.round(annualGen).toLocaleString('en-IE');
+  document.getElementById('res-syscost').textContent = fmt(sysCost);
+  document.getElementById('res-grant').textContent = '− ' + fmt(grant);
+  document.getElementById('res-netcost').textContent = fmt(netCost);
+
+  if (state.battery) {
+    document.getElementById('row-battery').style.display='flex';
+    document.getElementById('res-battery').textContent = '+ €3,500';
+  }
+  if (state.evcharger) {
+    document.getElementById('row-evcharger').style.display='flex';
+    document.getElementById('res-evcharger').textContent = '+ €1,050';
+  }
+  if (state.diverter) {
+    document.getElementById('row-diverter').style.display='flex';
+  }
+
+  // Show result
+  document.getElementById('mainCard').style.display = 'none';
+  document.getElementById('progressBar').style.display = 'none';
+  const rp = document.getElementById('result-panel');
+  rp.style.display = 'block';
+  rp.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+</script>
+</body>
+</html>
